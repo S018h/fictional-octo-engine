@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食谱详情 - 轻食健康食谱库</title>
+    <!-- 引入外部资源（与首页一致） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 导航栏（与首页一致，确保风格统一） -->
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-green" href="index.html">
+                <i class="fa fa-leaf mr-2"></i>轻食食谱库
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowfat">减脂餐</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowgi">控糖食谱</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 详情页头部（食谱大图+基本信息） -->
+    <section class="pt-20 pb-5">
+        <div class="container">
+            <div class="row">
+                <!-- 食谱大图 -->
+                <div class="col-md-6">
+                    <img id="recipeImg" src="" class="img-fluid rounded-8 shadow w-100" alt="食谱图片">
+                </div>
+                <!-- 食谱基本信息 -->
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <h1 id="recipeName" class="fw-bold text-green"></h1>
+                    <!-- 信息标签 -->
+                    <div class="d-flex flex-wrap gap-3 mt-3">
+                        <span class="bg-light px-3 py-1 rounded-2"><i class="fa fa-clock-o text-green mr-1"></i><span
+                                id="recipeTime"></span></span>
+                        <span class="bg-light px-3 py-1 rounded-2"><i class="fa fa-fire text-orange mr-1"></i><span
+                                id="recipeCalorie"></span></span>
+                        <span class="bg-light px-3 py-1 rounded-2"><i class="fa fa-signal text-blue mr-1"></i><span
+                                id="recipeDifficulty"></span></span>
+                        <span class="bg-light px-3 py-1 rounded-2"><i class="fa fa-cutlery text-gray mr-1"></i><span
+                                id="recipeScene"></span></span>
+                    </div>
+                    <!-- 食谱简介 -->
+                    <p class="mt-4 text-gray">
+                        精选新鲜食材，搭配科学营养比例，无需复杂厨艺即可完成。适合追求健康饮食、控制热量摄入的人群，每一口都兼顾口感与营养。
+                    </p>
+                    <!-- 收藏按钮 -->
+                    <button id="detailLikeBtn" class="btn btn-outline-danger mt-3">
+                        <i class="fa fa-heart-o mr-2"></i>收藏食谱
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 食材清单 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="fw-bold mb-4"><i class="fa fa-shopping-basket text-green mr-2"></i>食材清单</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <ul id="ingredientList" class="list-group list-group-flush bg-white rounded-8 shadow p-4">
+                        <!-- 食材由JS动态生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 制作步骤 -->
+    <section class="py-6">
+        <div class="container">
+            <h2 class="fw-bold mb-4"><i class="fa fa-list-ol text-green mr-2"></i>制作步骤</h2>
+            <div id="stepList" class="bg-white rounded-8 shadow p-5">
+                <!-- 步骤由JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 营养小贴士 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="bg-white rounded-8 shadow p-5">
+                <h2 class="fw-bold mb-3"><i class="fa fa-lightbulb-o text-yellow mr-2"></i>营养小贴士</h2>
+                <p class="text-gray">
+                    1. 可根据个人口味替换同类食材，如用鸡胸肉替换虾仁，保证蛋白质摄入不变；<br>
+                    2. 烹饪时尽量选择蒸、煮、烤等低油方式，减少额外热量；<br>
+                    3. 食材建议现买现用，确保新鲜度和营养不流失。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（与首页一致） -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><i class="fa fa-leaf mr-2"></i>轻食健康食谱库 © 2025 版权所有</p>
+                    <p class="text-sm text-gray">所有食谱均经营养师审核，数据真实可靠</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fa fa-weixin text-2xl"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fa fa-weibo text-2xl"></i></a>
+                    <a href="#" class="text-white"><i class="fa fa-instagram text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/recipe-detail.js"></script>
+</body>
+
+</html>

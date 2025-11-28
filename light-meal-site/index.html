@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻食健康食谱库 - 30分钟快手低卡餐</title>
+    <!-- 引入Bootstrap CSS（快速实现响应式） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标（食谱分类、收藏等图标） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <!-- 引入自定义CSS（后续编写，先留好路径） -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 1. 导航栏（固定顶部，滚动时变化样式） -->
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <!-- 网站Logo -->
+            <a class="navbar-brand fw-bold text-green" href="index.html">
+                <i class="fa fa-leaf mr-2"></i>轻食食谱库
+            </a>
+            <!-- 移动端菜单按钮 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- 导航菜单 -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowfat">减脂餐</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowgi">控糖食谱</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Banner轮播图（替换真实图片+添加详情页跳转） -->
+    <div id="bannerCarousel" class="carousel slide mt-5" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- 轮播图1：鸡胸肉藜麦碗（真实图片+跳转ID1详情页） -->
+            <div class="carousel-item active">
+                <img src="./images/banner1.jpg" class="d-block w-100" alt="鸡胸肉藜麦碗">
+                <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded p-3">
+                    <h3>15分钟鸡胸肉藜麦碗</h3>
+                    <p>320大卡/份 · 高蛋白低GI · 新手零失败</p>
+                    <a href="recipe.html?id=1" class="btn btn-green">查看食谱</a>
+                </div>
+            </div>
+            <!-- 轮播图2：牛油果吐司（真实图片+跳转ID2详情页） -->
+            <div class="carousel-item">
+                <img src="./images/banner2.jpg" class="d-block w-100" alt="牛油果吐司">
+                <div class="carousel-caption d-none d-md-block bg-black bg-opacity-50 rounded p-3">
+                    <h3>控糖版牛油果吐司</h3>
+                    <p>280大卡/份 · GI≤55 · 早餐快手首选</p>
+                    <a href="recipe.html?id=2" class="btn btn-green">查看食谱</a>
+                </div>
+            </div>
+        </div>
+        <!-- 轮播控制按钮 -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <!-- 3. 需求直达区（3个核心按钮） -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <!-- 按钮1：30分钟快手餐 -->
+                <div class="col-md-4">
+                    <a href="#" class="d-block bg-white rounded-8 shadow p-5 text-center hover-lift">
+                        <i class="fa fa-clock-o text-green text-4xl mb-3"></i>
+                        <h4 class="fw-bold">30分钟快手餐</h4>
+                        <p class="text-gray">下班回家也能快速做</p>
+                    </a>
+                </div>
+                <!-- 按钮2：低卡减脂专区 -->
+                <div class="col-md-4">
+                    <a href="#" class="d-block bg-white rounded-8 shadow p-5 text-center hover-lift">
+                        <i class="fa fa-fire text-orange text-4xl mb-3"></i>
+                        <h4 class="fw-bold">低卡减脂专区</h4>
+                        <p class="text-gray">200-400大卡精准控量</p>
+                    </a>
+                </div>
+                <!-- 按钮3：控糖友好食谱 -->
+                <div class="col-md-4">
+                    <a href="#" class="d-block bg-white rounded-8 shadow p-5 text-center hover-lift">
+                        <i class="fa fa-balance-scale text-blue text-4xl mb-3"></i>
+                        <h4 class="fw-bold">控糖友好食谱</h4>
+                        <p class="text-gray">标注GI值，规避高糖</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 本周热门推荐（替换真实图片+添加详情页跳转） -->
+    <section class="py-6">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">本周热门推荐</h2>
+            <div class="row g-4">
+                <!-- 食谱卡片1：虾仁西兰花意面（真实图片+跳转ID1详情页） -->
+                <div class="col-md-3">
+                    <div class="card h-100 shadow rounded-8 overflow-hidden">
+                        <img src="./images/recipe1.jpg" class="card-img-top" alt="虾仁西兰花意面">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">虾仁西兰花意面</h5>
+                            <div class="d-flex justify-content-between text-sm text-gray">
+                                <span><i class="fa fa-clock-o mr-1"></i>25分钟</span>
+                                <span><i class="fa fa-fire mr-1"></i>350大卡</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a href="recipe.html?id=1" class="text-green fw-medium">查看详情</a>
+                            <button class="btn-like text-gray" data-id="1">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 食谱卡片2：烤三文鱼沙拉（真实图片+跳转ID2详情页） -->
+                <div class="col-md-3">
+                    <div class="card h-100 shadow rounded-8 overflow-hidden">
+                        <img src="./images/recipe2.jpg" class="card-img-top" alt="烤三文鱼沙拉">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">烤三文鱼沙拉</h5>
+                            <div class="d-flex justify-content-between text-sm text-gray">
+                                <span><i class="fa fa-clock-o mr-1"></i>30分钟</span>
+                                <span><i class="fa fa-fire mr-1"></i>380大卡</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a href="recipe.html?id=2" class="text-green fw-medium">查看详情</a>
+                            <button class="btn-like text-gray" data-id="2">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 食谱卡片3：紫薯燕麦碗（真实图片+跳转ID3详情页） -->
+                <div class="col-md-3">
+                    <div class="card h-100 shadow rounded-8 overflow-hidden">
+                        <img src="./images/recipe3.jpg" class="card-img-top" alt="紫薯燕麦碗">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">紫薯燕麦碗</h5>
+                            <div class="d-flex justify-content-between text-sm text-gray">
+                                <span><i class="fa fa-clock-o mr-1"></i>10分钟</span>
+                                <span><i class="fa fa-fire mr-1"></i>290大卡</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a href="recipe.html?id=3" class="text-green fw-medium">查看详情</a>
+                            <button class="btn-like text-gray" data-id="3">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 食谱卡片4：鸡肉蔬菜卷（真实图片+跳转ID4详情页） -->
+                <div class="col-md-3">
+                    <div class="card h-100 shadow rounded-8 overflow-hidden">
+                        <img src="./images/recipe4.jpg" class="card-img-top" alt="鸡肉蔬菜卷">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">鸡肉蔬菜卷</h5>
+                            <div class="d-flex justify-content-between text-sm text-gray">
+                                <span><i class="fa fa-clock-o mr-1"></i>15分钟</span>
+                                <span><i class="fa fa-fire mr-1"></i>320大卡</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a href="recipe.html?id=4" class="text-green fw-medium">查看详情</a>
+                            <button class="btn-like text-gray" data-id="4">
+                                <i class="fa fa-heart-o"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 分类检索区 -->
+    <section class="py-6 bg-light">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">精准找食谱</h2>
+            <!-- 筛选条件 -->
+            <div class="row g-3 mb-4">
+                <!-- 场景筛选 -->
+                <div class="col-md-3">
+                    <select class="form-select" id="filter-scene">
+                        <option value="">全部场景</option>
+                        <option value="breakfast">早餐</option>
+                        <option value="lunch">午餐</option>
+                        <option value="dinner">晚餐</option>
+                        <option value="snack">加餐</option>
+                    </select>
+                </div>
+                <!-- 食材筛选 -->
+                <div class="col-md-3">
+                    <select class="form-select" id="filter-ingredient">
+                        <option value="">全部食材</option>
+                        <option value="chicken">鸡胸肉</option>
+                        <option value="salmon">三文鱼</option>
+                        <option value="shrimp">虾仁</option>
+                        <option value="avocado">牛油果</option>
+                    </select>
+                </div>
+                <!-- 热量筛选 -->
+                <div class="col-md-3">
+                    <select class="form-select" id="filter-calorie">
+                        <option value="">全部热量</option>
+                        <option value="200">200大卡以下</option>
+                        <option value="300">200-300大卡</option>
+                        <option value="400">300-400大卡</option>
+                        <option value="500">400大卡以上</option>
+                    </select>
+                </div>
+                <!-- 难度筛选 -->
+                <div class="col-md-3">
+                    <select class="form-select" id="filter-difficulty">
+                        <option value="">全部难度</option>
+                        <option value="easy">新手级</option>
+                        <option value="hard">进阶级</option>
+                    </select>
+                </div>
+            </div>
+            <!-- 筛选结果（由JS动态生成） -->
+            <div id="filter-result" class="row g-4"></div>
+        </div>
+    </section>
+
+    <!-- 6. 页脚 -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><i class="fa fa-leaf mr-2"></i>轻食健康食谱库 © 2025 版权所有</p>
+                    <p class="text-sm text-gray">所有食谱均经营养师审核，数据真实可靠</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fa fa-weixin text-2xl"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fa fa-weibo text-2xl"></i></a>
+                    <a href="#" class="text-white"><i class="fa fa-instagram text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入自定义JS（需确保js/main.js已同步修改图片链接） -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+/* 1. 基础颜色定义（统一清新风格） */
+.text-green { color: #28a745; } /* 主色：清新绿（对应食谱健康感） */
+.text-orange { color: #fd7e14; } /* 辅助色：活力橙（突出减脂） */
+.text-blue { color: #17a2b8; } /* 辅助色：冷静蓝（突出控糖） */
+.text-gray { color: #6c757d; } /* 灰色：辅助文字（如描述） */
+.bg-green { background-color: #28a745; }
+/* 绿色按钮样式 */
+.btn-green { 
+  background-color: #28a745; 
+  color: white; 
+  border: none;
+}
+.btn-green:hover { 
+  background-color: #218838; /*  hover时加深颜色，提升交互感 */
+  color: white;
+}
+
+/* 2. 布局与交互效果 */
+.rounded-8 { border-radius: 8px; } /* 统一所有卡片圆角，避免尖锐感 */
+/* 卡片hover上移效果（提升精致度） */
+.hover-lift { 
+  transition: transform 0.3s ease; /* 动画过渡，更自然 */
+}
+.hover-lift:hover { 
+  transform: translateY(-5px); /* 鼠标放上去上移5px */
+}
+
+/* 3. 导航栏滚动样式（滚动后更醒目） */
+#mainNav.scrolled {
+  background-color: white !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important; /* 加轻微阴影 */
+}
+
+/* 4. 收藏按钮样式 */
+.btn-like { 
+  border: none; 
+  background: transparent; 
+  cursor: pointer; /* 鼠标放上去显示“手”，提示可点击 */
+}
+.btn-like.active { 
+  color: #dc3545; /* 收藏后变红色，视觉明确 */
+}
+.btn-like i { 
+  font-size: 18px; 
+  transition: color 0.3s ease; /* 颜色变化过渡 */
+}
+
+/* 5. 移动端适配（避免小屏幕显示错乱） */
+@media (max-width: 768px) {
+  .carousel-caption {
+    padding: 10px !important;
+    font-size: 14px !important; /* 小屏幕缩小轮播文字 */
+  }
+  .carousel-caption h3 {
+    font-size: 18px !important;
+  }
+  
+}
+.rounded-8 { border-radius: 8px; }
+.hover-lift { transition: transform 0.3s; }
+.hover-lift:hover { transform: translateY(-5px); }
+.text-green { color: #28a745; } /* 示例绿色 */

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分类 - 轻食健康食谱库</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-green" href="index.html"><i class="fa fa-leaf mr-2"></i>轻食食谱库</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowfat">减脂餐</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html?type=lowgi">控糖食谱</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-20 pb-6" style="padding-top:100px;">
+        <div class="container">
+            <h1 id="categoryTitle" class="fw-bold text-green mb-4">分类</h1>
+            <div id="categoryDesc" class="mb-4 text-gray"></div>
+            <div id="categoryResults" class="row g-4"></div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><i class="fa fa-leaf mr-2"></i>轻食健康食谱库 © 2025 版权所有</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fa fa-weixin text-2xl"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fa fa-weibo text-2xl"></i></a>
+                    <a href="#" class="text-white"><i class="fa fa-instagram text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 从 data/recipes.json 加载数据并渲染，支持 ?type=lowfat|lowgi
+        function getQueryParam(name) { const params = new URLSearchParams(window.location.search); return params.get(name); }
+        function bindLikeButtons(root = document) {
+            const FAVORITES_KEY = 'lm_favorites';
+            function loadFavorites() { try { const raw = localStorage.getItem(FAVORITES_KEY); return raw ? JSON.parse(raw) : [] } catch (e) { return [] } }
+            function saveFavorites(list) {
+                try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(list)) } catch (e) { }
+            }
+            function toggleFavorite(id, button) { const list = loadFavorites().map(String); const sid = String(id); const idx = list.indexOf(sid); if (idx === -1) list.push(sid); else list.splice(idx, 1); saveFavorites(list); const icon = button.querySelector('i'); if (icon) { icon.classList.toggle('fa-heart', idx === -1); icon.classList.toggle('fa-heart-o', idx !== -1); icon.style.color = idx === -1 ? '#dc3545' : ''; } }
+            const buttons = root.querySelectorAll('.btn-like');
+            buttons.forEach(btn => {
+                if (btn.dataset.bound === '1') return; btn.dataset.bound = '1'; const id = btn.dataset.id; const icon = btn.querySelector('i'); if (icon) { const fav = loadFavorites().includes(String(id)); icon.classList.toggle('fa-heart', fav); icon.classList.toggle('fa-heart-o', !fav); icon.style.color = fav ? '#dc3545' : ''; }
+                btn.addEventListener('click', function () { toggleFavorite(id, this); });
+            });
+        }
+
+        function renderList(list) {
+            const container = document.getElementById('categoryResults'); if (!container) return; if (list.length === 0) { container.innerHTML = '<div class="col-12 text-center text-gray py-5">暂无内容</div>'; return; }
+            let html = '';
+            list.forEach(r => {
+                html += `
+                    <div class="col-md-3">
+                        <div class="card h-100 shadow rounded-8 overflow-hidden">
+                            <img src="${r.img}" onerror="this.src='images/placeholder.svg'" class="card-img-top" alt="${r.name}">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">${r.name}</h5>
+                                <div class="d-flex justify-content-between text-sm text-gray">
+                                    <span><i class="fa fa-clock-o mr-1"></i>${r.time}</span>
+                                    <span><i class="fa fa-fire mr-1"></i>${r.calorie}大卡</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent d-flex justify-content-between">
+                                <a href="recipe.html?id=${r.id}" class="text-green fw-medium">查看详情</a>
+                                <button class="btn-like text-gray" data-id="${r.id}"><i class="fa fa-heart-o"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            bindLikeButtons(container);
+        }
+
+        (function () {
+            const type = getQueryParam('type');
+            const titleEl = document.getElementById('categoryTitle');
+            const descEl = document.getElementById('categoryDesc');
+            fetch('data/recipes.json').then(r => r.json()).then(recipes => {
+                if (type === 'lowfat') { titleEl.textContent = '低卡减脂专区'; descEl.textContent = '精选低热量、蛋白质充足、易操作的减脂食谱。'; renderList(recipes.filter(r => r.tags.includes('lowfat'))); }
+                else if (type === 'lowgi') { titleEl.textContent = '控糖友好食谱'; descEl.textContent = '低GI、控糖友好的早餐和正餐选择。'; renderList(recipes.filter(r => r.tags.includes('lowgi'))); }
+                else { titleEl.textContent = '全部分类'; descEl.textContent = '浏览全部食谱分类。'; renderList(recipes); }
+            }).catch(err => { console.error('加载分类数据失败', err); document.getElementById('categoryResults').innerHTML = '<div class="col-12 text-center text-gray py-5">加载失败</div>'; });
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
